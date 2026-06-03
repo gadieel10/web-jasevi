@@ -1,12 +1,1116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagina Web Jasevi</title>
-    <link rel="stylesheet" href=".css">
+    <title>Edificaciones y Proyectos JASEVI | Transparencia e Infraestructura Sólida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           VARIABLES DE DISEÑO (Paleta de Colores Corporativa y Tipografía)
+           ========================================================================== */
+        :root {
+            --antracita: #1e2229;       /* Gris oscuro: Evoca construcción pesada y legalidad */
+            --antracita-soft: #2a2f38;  /* Variación para fondos alternos */
+            --azul-industrial: #0b4f6c; /* Confianza corporativa e ingeniería */
+            --azul-light: #e0f2fe;      /* Fondos sutiles de acento */
+            --naranja-vial: #f39c12;    /* Alerta/Seguridad vial: Acentos de alta conversión */
+            --naranja-hover: #d35400;   /* Estado hover para botones */
+            --blanco-puro: #ffffff;
+            --gris-claro: #f8f9fa;      /* Fondos limpios para romper bloques oscuros */
+            --texto-oscuro: #2d3748;
+            --texto-mutado: #718096;
+            
+            --font-titles: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --max-width: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================================================
+           RESETS Y ESTILOS BASE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--texto-oscuro);
+            background-color: var(--blanco-puro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-titles);
+            color: var(--antracita);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+
+        /* ==========================================================================
+           COMPONENTES REUTILIZABLES (Botones y Etiquetas)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--naranja-vial);
+            color: var(--blanco-puro);
+            box-shadow: 0 4px 6px rgba(243, 156, 18, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--naranja-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--azul-industrial);
+            color: var(--azul-industrial);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--azul-industrial);
+            color: var(--blanco-puro);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.25rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--azul-industrial);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ==========================================================================
+           HEADER Y NAVEGACIÓN
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(30, 34, 41, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--azul-industrial);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo .brand-name {
+            font-family: var(--font-titles);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blanco-puro);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .logo .brand-sub {
+            font-size: 0.65rem;
+            color: var(--naranja-vial);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--blanco-puro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--naranja-vial);
+        }
+
+        /* Menú Responsivo Mobile sin JS Complejo (Utilizando checkbox hack si se requiere, o colapsado limpio) */
+        .menu-toggle {
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            .header-cta {
+                display: none; /* Se oculta el botón del header en tablets para dar espacio */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--antracita);
+                flex-direction: column;
+                padding: 30px;
+                gap: 24px;
+                text-align: center;
+                border-bottom: 4px solid var(--azul-industrial);
+                display: none; /* Integración básica responsiva */
+            }
+            /* Optimizando visualización en scroll para móviles */
+            .nav-container {
+                justify-content: center;
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+            .nav-menu {
+                display: flex;
+                position: static;
+                padding: 10px 0 0 0;
+                flex-direction: row;
+                gap: 15px;
+                width: auto;
+                border: none;
+                background: transparent;
+            }
+            .nav-link {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ==========================================================================
+           HERO SECTION (Con contenedor para video de Dron y Tres Pilares)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--blanco-puro);
+            background-color: var(--antracita);
+            padding-top: 100px; /* Margen para el header */
+            overflow: hidden;
+        }
+
+        /* Contenedor preparado para video en bucle de fotogrametría/dron */
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0.35; /* Oscurecimiento para priorizar contraste del texto legal y comercial */
+            filter: grayscale(30%);
+        }
+
+        .hero-fallback-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30,34,41,0.9) 0%, rgba(11,79,108,0.7) 100%);
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--blanco-puro);
+            margin-bottom: 24px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-title span {
+            color: var(--naranja-vial);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Bloque de Tres Pilares de Confianza */
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--azul-industrial);
+        }
+
+        .pilar-card {
+            text-align: center;
+        }
+
+        .pilar-numero {
+            font-family: var(--font-titles);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--naranja-vial);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .pilar-texto {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--blanco-puro);
+        }
+
+        @media (max-width: 768px) {
+            .pilares-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+            .pilar-numero {
+                font-size: 2rem;
+            }
+        }
+
+        /* ==========================================================================
+           SECCIÓN DOLORES SOLUCIONADOS (Propuesta de Valor Anti-Fraude/Retraso)
+           ========================================================================== */
+        .dolores {
+            background-color: var(--gris-claro);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dolores-box {
+            background: var(--blanco-puro);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--antracita);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .dolores-icon {
+            background-color: var(--azul-light);
+            color: var(--azul-industrial);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .dolores-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--azul-industrial);
+        }
+
+        .dolores-content p {
+            color: var(--texto-oscuro);
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .dolores-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .dolores-icon {
+                margin: 0 auto;
+            }
+        }
+
+        /* ==========================================================================
+           SECCIÓN SERVICIOS Y ESPECIALIDADES
+           ========================================================================== */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background-color: var(--blanco-puro);
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--azul-industrial);
+            transition: var(--transition);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        .servicio-card:hover::before {
+            width: 8px;
+            background-color: var(--naranja-vial);
+        }
+
+        .servicio-num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(11, 79, 108, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .servicio-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-right: 40px;
+            color: var(--antracita);
+        }
+
+        .servicio-desc {
+            color: var(--texto-mutated);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 992px) {
+            .servicios-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           SECCIÓN PORTAFOLIO / PROYECTOS (Grid Limpia con Etiquetas de Filtro)
+           ========================================================================== */
+        .proyectos {
+            background-color: var(--gris-claro);
+        }
+
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .proyecto-card {
+            background-color: var(--blanco-puro);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        /* Contenedor optimizado para fotos reales de alta definición */
+        .proyecto-img-container {
+            position: relative;
+            background-color: var(--antracita);
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .proyecto-img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #2a2f38, #1e2229);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .proyecto-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        .tag-proceso {
+            background-color: var(--naranja-vial);
+            color: var(--blanco-puro);
+        }
+
+        .tag-terminado {
+            background-color: var(--azul-industrial);
+            color: var(--blanco-puro);
+        }
+
+        .proyecto-info {
+            padding: 24px;
+        }
+
+        .proyecto-geo {
+            font-size: 0.8rem;
+            color: var(--azul-industrial);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .proyecto-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .proyecto-tipo {
+            font-size: 0.9rem;
+            color: var(--texto-mutado);
+        }
+
+        @media (max-width: 992px) {
+            .proyectos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .proyectos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           SECCIÓN NOSOTROS & ESTRATEGIA (Timeline y Validación IMSS/SUA)
+           ========================================================================== */
+        .nosotros-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        /* El Método JASEVI: Timeline */
+        .timeline-container {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+
+        /* Línea conectora horizontal para escritorio */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 12.5%;
+            width: 75%;
+            height: 4px;
+            background-color: var(--azul-light);
+            z-index: 1;
+        }
+
+        .timeline-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-node {
+            width: 64px;
+            height: 64px;
+            background-color: var(--blanco-puro);
+            border: 4px solid var(--azul-industrial);
+            color: var(--azul-industrial);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 20px auto;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .timeline-step:hover .step-node {
+            background-color: var(--naranja-vial);
+            border-color: var(--naranja-vial);
+            color: var(--blanco-puro);
+            transform: scale(1.1);
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--antracita);
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--texto-mutado);
+            padding: 0 10px;
+        }
+
+        @media (max-width: 992px) {
+            .timeline {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .timeline::before {
+                display: none; /* Se elimina la línea horizontal en mobile */
+            }
+            .timeline-step {
+                display: flex;
+                text-align: left;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .step-node {
+                margin: 0;
+                flex-shrink: 0;
+            }
+        }
+
+        /* Bloque de Capital Humano Certificado (IMSS/SUA) */
+        .capital-humano {
+            background: linear-gradient(135deg, var(--antracita) 0%, var(--antracita-soft) 100%);
+            color: var(--blanco-puro);
+            border-radius: 8px;
+            padding: 40px;
+            border-left: 6px solid var(--naranja-vial);
+            margin-top: 40px;
+        }
+
+        .capital-humano h3 {
+            color: var(--blanco-puro);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+        }
+
+        .capital-humano p {
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .badge-sua {
+            display: inline-block;
+            background-color: rgba(243, 156, 18, 0.15);
+            border: 1px solid var(--naranja-vial);
+            color: var(--naranja-vial);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           FOOTER COMPLETO Y REDES
+           ========================================================================== */
+        .footer {
+            background-color: var(--antracita);
+            color: var(--blanco-puro);
+            padding: 60px 0 30px 0;
+            border-top: 4px solid var(--azul-industrial);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h4 {
+            color: var(--blanco-puro);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: var(--naranja-vial);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--blanco-puro);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--blanco-puro);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .social-icon:hover {
+            background-color: var(--azul-industrial);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* ==========================================================================
+           BOTÓN FLOTANTE INTELIGENTE (WhatsApp UX Pro optimizado)
+           ========================================================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #25d366;
+            color: var(--blanco-puro);
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+            background-color: #20ba5a;
+        }
+
+        .whatsapp-icon-inner {
+            font-size: 1.3rem;
+            background-color: rgba(255,255,255,0.2);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Simulación visual del Flujo del Bot Automatizado (UX de Transparencia) */
+        .bot-simulation-card {
+            background-color: var(--blanco-puro);
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .bot-msg {
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            max-width: 85%;
+        }
+
+        .bot-msg-inbound {
+            background-color: var(--gris-claro);
+            color: var(--texto-oscuro);
+        }
+
+        .bot-msg-outbound {
+            background-color: #eec; /* Marcado sutil */
+            color: var(--texto-oscuro);
+            margin-left: auto;
+        }
+    </style>
 </head>
 <body>
-    <h1>Edificaciones y Contrucciones JASEVI S.A de C.</h1>    
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo">
+                <span class="brand-name">JASEVI</span>
+                <span class="brand-sub">Edificaciones y Proyectos</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="#contacto" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Cotizar Proyecto</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-video-bg" style="background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070') center/cover no-repeat;"></div>
+            <div class="hero-fallback-bg"></div>
+
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Construimos <span>infraestructura sólida</span> y gestionamos tu proyecto de principio a fin.</h1>
+                    <a href="#contacto" class="btn btn-primary">Iniciar Cotización</a>
+                </div>
+
+                <div class="pilares-grid">
+                    <div class="pilar-card">
+                        <span class="pilar-numero">+10</span>
+                        <span class="pilar-texto">Años de Experiencia Certificada</span>
+                    </div>
+                    <div class="pilar-card">
+                        <span class="pilar-numero">+50</span>
+                        <span class="pilar-texto">Proyectos Entregados con Éxito</span>
+                    </div>
+                    <div class="pilar-card">
+                        <span class="pilar-numero">100%</span>
+                        <span class="pilar-texto">Éxito en Gestiones Municipales y Federales</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding dolores">
+            <div class="container">
+                <div class="dolores-box">
+                    <div class="dolores-icon">⚠</div>
+                    <div class="dolores-content">
+                        <h3>¿Cansado de retrasos o problemas con la permisología legal?</h3>
+                        <p>En <strong>JASEVI</strong> nos encargamos de todo el proceso de forma totalmente transparente. Mitigamos riesgos técnicos, fiscales y de normatividad desde el primer día para que tu inversión esté 100% segura en México.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Especialidades Core</h2>
+                
+                <div class="servicios-grid">
+                    <article class="servicio-card">
+                        <span class="servicio-num">01</span>
+                        <h3 class="servicio-title">Obra Civil y Privada</h3>
+                        <p class="servicio-desc">Desarrollo integral de construcción residencial de alta gama, complejos comerciales e infraestructura industrial con estrictos estándares de control de obra.</p>
+                    </article>
+
+                    <article class="servicio-card">
+                        <span class="servicio-num">02</span>
+                        <h3 class="servicio-title">Soluciones Topográficas Avanzadas</h3>
+                        <p class="servicio-desc">Levantamientos topográficos de alta precisión y fotogrametría avanzada con drones para cubicaciones óptimas y mapeo detallado de terrenos.</p>
+                    </article>
+
+                    <article class="servicio-card">
+                        <span class="servicio-num">03</span>
+                        <h3 class="servicio-title">Gestión y Asesoría Legal / Municipal</h3>
+                        <p class="servicio-desc">Especialistas en la tramitación y regularización de obras ante dependencias gubernamentales estratégicas (Municipios, CFE, CONAGUA, dependencias locales).</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section-padding proyectos">
+            <div class="container">
+                <h2 class="section-title">Portafolio de Obra Activa</h2>
+                
+                <div class="proyectos-grid">
+                    <div class="proyecto-card">
+                        <span class="proyecto-tag tag-terminado">Terminado</span>
+                        <div class="proyecto-img-container">
+                            <div class="proyecto-img-placeholder">
+                                [Espacio para Foto de Toma Aérea / Acabados Reales]
+                            </div>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="proyecto-geo">📍 Querétaro</span>
+                            <h3 class="proyecto-name">Nave Industrial Delta</h3>
+                            <p class="proyecto-tipo">Infraestructura Industrial & Obra Civil</p>
+                        </div>
+                    </div>
+
+                    <div class="proyecto-card">
+                        <span class="proyecto-tag tag-proceso">En Proceso</span>
+                        <div class="proyecto-img-container">
+                            <div class="proyecto-img-placeholder">
+                                [Espacio para Foto de Avance de Obra con Dron]
+                            </div>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="proyecto-geo">📍 CDMX</span>
+                            <h3 class="proyecto-name">Complejo Residencial Altura</h3>
+                            <p class="proyecto-tipo">Edificación Vertical Privada</p>
+                        </div>
+                    </div>
+
+                    <div class="proyecto-card">
+                        <span class="proyecto-tag tag-terminado">Terminado</span>
+                        <div class="proyecto-img-container">
+                            <div class="proyecto-img-placeholder">
+                                [Espacio para Foto de Levantamiento Topográfico]
+                            </div>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="proyecto-geo">📍 Oaxaca</span>
+                            <h3 class="proyecto-name">Macrolote Logístico Sur</h3>
+                            <p class="proyecto-tipo">Topografía de Precisión y Desplante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">El Método JASEVI</h2>
+                
+                <div class="nosotros-layout">
+                    <div class="timeline-container">
+                        <div class="timeline">
+                            <div class="timeline-step">
+                                <div class="step-node">1</div>
+                                <h3 class="step-title">Planeación</h3>
+                                <p class="step-desc">Análisis de viabilidad técnica y optimización de presupuestos.</p>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-node">2</div>
+                                <h3 class="step-title">Gestión Legal</h3>
+                                <p class="step-desc">Tramitación inmediata de permisos para asegurar tasa cero multas.</p>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-node">3</div>
+                                <h3 class="step-title">Ejecución</h3>
+                                <p class="step-desc">Construcción con reportes periódicos mediante fotogrametría dron.</p>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-node">4</div>
+                                <h3 class="step-title">Entrega</h3>
+                                <p class="step-desc">Cierre de obra limpio con actas administrativas en orden total.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="capital-humano">
+                        <h3>Certificación Corporativa Laboral</h3>
+                        <p>Validamos la seguridad de tu proyecto corporativo: Todo nuestro personal técnico y de campo está debidamente certificado y registrado bajo el esquema <strong>IMSS / SUA</strong>. Esto blinda a tu empresa ante cualquier tipo de auditoría o requerimiento solidario de las autoridades mexicanas.</p>
+                        <span class="badge-sua">Listo para Auditorías Corporativas</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>JASEVI S.A. de C.V.</h4>
+                    <p>Infraestructura, topografía avanzada y gestión transparente bajo rigurosa normatividad en el mercado corporativo mexicano.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" class="social-icon" target="_blank" rel="noopener">FB</a>
+                        <a href="https://instagram.com" class="social-icon" target="_blank" rel="noopener">IG</a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h5>Navegación</h5>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#proyectos">Proyectos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Canal Corporativo</h5>
+                    <p style="font-size: 0.9rem; color: #a0aec0; margin-bottom: 10px;">Atención a licitaciones y proyectos privados en toda la República.</p>
+                    
+                    <div class="bot-simulation-card">
+                        <div class="bot-msg bot-msg-inbound">🤖 <strong>Bot JASEVI:</strong> ¡Hola! Para asignarte al ingeniero correcto, ¿cuál es tu nombre y de qué Estado nos escribes?</div>
+                        <div class="bot-msg bot-msg-outbound">👤 [Transferencia Inmediata a Asesor Humano]</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Edificaciones y Proyectos JASEVI S.A. de C.V. Todos los derechos reservados. Diseñado bajo el principio de Transparencia Activa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5211234567890?text=%C2%A1Hola%21%20Me%20interesa%20cotizar%20un%20proyecto%20con%20JASEVI." class="whatsapp-float" target="_blank" rel="noopener">
+        <div class="whatsapp-icon-inner">WA</div>
+        <span>Cotiza tu proyecto por WhatsApp</span>
+    </a>
+
 </body>
 </html>
